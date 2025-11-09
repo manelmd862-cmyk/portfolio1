@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Manel — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f12;
+    --card:#0f1720;
+    --muted:#9aa7b2;
+    --accent:#7c5cff;
+    --glass: rgba(255,255,255,0.03);
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,var(--bg), #081018 120%);
+    color:#e6eef6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:28px;}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;gap:14px;align-items:center}
+  .logo{
+    width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#3bd3ff);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#071224;
+    box-shadow:0 6px 18px rgba(124,92,255,0.14);
+  }
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+  nav a:hover{color:#fff}
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;padding:32px 0}
+  .intro h1{font-size:2.2rem;margin:0 0 6px}
+  .intro p{color:var(--muted);margin:0 0 18px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    background:var(--accent);border:none;padding:10px 16px;border-radius:10px;color:#071224;font-weight:700;
+    cursor:pointer;box-shadow:0 8px 24px rgba(124,92,255,0.12);
+  }
+  .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+  .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+  /* About */
+  .about{display:flex;gap:20px;align-items:center;margin:36px 0}
+  .avatar{
+    width:140px;height:140px;border-radius:12px;background:linear-gradient(180deg,#12202a,#0b1317);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);font-size:28px;
+    border:1px solid rgba(255,255,255,0.03)
+  }
+  .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:8px 12px;border-radius:999px;background:var(--glass);color:var(--muted);font-weight:600;border:1px solid rgba(255,255,255,0.02)}
+  /* Portfolio */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+  .proj{border-radius:12px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border:1px solid rgba(255,255,255,0.03)}
+  .proj img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+  .proj h4{margin:10px 0 6px}
+  .proj p{margin:0;color:var(--muted);font-size:0.95rem}
+  footer{padding:28px 0;text-align:center;color:var(--muted);font-size:0.95rem}
+  /* Form */
+  form{display:grid;gap:10px}
+  input, textarea{
+    background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit;font-size:0.95rem;
+    resize:vertical
+  }
+  input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.25)}
+  .row{display:flex;gap:10px}
+  .small{flex:1}
+  /* Responsive */
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr; padding-bottom:6px}
+    header{flex-direction:column;align-items:flex-start;gap:12px}
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>MM</div>
+        <div>
+          <div style="font-weight:800">Madhi Manel</div>
+          <div style="color:var(--muted);font-size:0.85rem">Web Developer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <a href="#download" class="secondary">Download CV</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="intro">
+          <h1>Hi, I'm <span id="display-name">Madhi Manel</span> — a <span id="display-role">Web Developer</span>.</h1>
+          <p>I build beautiful and usable web experiences. I focus on performance, accessibility, and clean design.</p>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+          <a href="#portfolio" class="btn secondary" style="display:inline-flex;align-items:center;padding:8px 12px;text-decoration:none">View Work</a>
+        </div>
+
+        <!-- Quick highlights -->
+        <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
+          <div class="card" style="display:flex;flex-direction:column;min-width:160px">
+            <div style="font-size:13px;color:var(--muted)">Experience</div>
+            <div style="font-weight:800;font-size:18px">5+ years</div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;min-width:160px">
+            <div style="font-size:13px;color:var(--muted)">Focus</div>
+            <div style="font-weight:800;font-size:18px">Web & UI</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" style="text-align:center">
+        <div style="font-size:13px;color:var(--muted)">Download my CV</div>
+        <div style="margin:14px 0">
+          <!-- Replace resume.pdf with your actual file -->
+          <a id="cv-link" href="resume.pdf" download class="btn" style="text-decoration:none;display:inline-block">Download CV</a>
+        </div>
+        <div style="color:var(--muted);font-size:0.95rem">Or send me an email at</div>
+        <div style="margin-top:8px"><a id="email-link" href="mailto:your.email@example.com" style="color:#e6eef6;text-decoration:none;font-weight:700">manelmd312@gmail.com</a></div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="avatar">MM</div>
+      <div>
+        <h3>About</h3>
+        <p style="color:var(--muted);max-width:760px">I’m a dedicated <strong id="about-role">Your Profession</strong> who loves turning ideas into polished, usable digital products. I enjoy collaboration, clean code, and learning new techniques that improve both design and performance.</p>
+        <div class="skills" aria-hidden>
+          <div class="chip">HTML</div>
+          <div class="chip">CSS</div>
+          <div class="chip">JavaScript</div>
+          <div class="chip">React</div>
+          <div class="chip">UI Design</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" style="margin-top:14px">
+      <h3>Portfolio</h3>
+      <p style="color:var(--muted)">Selected projects — click to view details.</p>
+
+      <div class="grid" id="projects">
+        <!-- Example project 1 -->
+        <article class="proj">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%230f1720'/><text x='50%' y='50%' fill='%2388a' font-size='24' font-family='Arial' text-anchor='middle' dominant-baseline='central'>Project 1</text></svg>" alt="Project 1">
+          <h4>Project 1 — Landing page</h4>
+          <p>Responsive landing page built with modern CSS and performance in mind.</p>
+        </article>
+
+        <article class="proj">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%230f1720'/><text x='50%' y='50%' fill='%2388a' font-size='24' font-family='Arial' text-anchor='middle' dominant-baseline='central'>Project 2</text></svg>" alt="Project 2">
+          <h4>Project 2 — Dashboard UI</h4>
+          <p>Design and implementation of an admin dashboard with charts & accessibility improvements.</p>
+        </article>
+
+        <article class="proj">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%230f1720'/><text x='50%' y='50%' fill='%2388a' font-size='24' font-family='Arial' text-anchor='middle' dominant-baseline='central'>Project 3</text></svg>" alt="Project 3">
+          <h4>Project 3 — E-commerce prototype</h4>
+          <p>Shop UI prototype focused on conversion and speed.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:28px">
+      <h3>Contact</h3>
+      <p style="color:var(--muted)">Want to work together? Send me a message.</p>
+
+      <div class="card" style="max-width:760px">
+        <!--
+          To use Formspree:
+          1) Sign up at https://formspree.io
+          2) Replace the form action with your endpoint, e.g. action="https://formspree.io/f/XXXXXXX"
+        -->
+        <form id="contact-form" method="POST" action="https://formspree.io/f/your-id-placeholder">
+          <div class="row">
+            <input class="small" type="text" name="name" placeholder="Your Name" required>
+            <input class="small" type="email" name="email" placeholder="Your Email" required>
+          </div>
+          <input type="text" name="subject" placeholder="Subject" required>
+          <textarea name="message" rows="6" placeholder="Your message..." required></textarea>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit">Send Message</button>
+            <button type="button" class="btn secondary" onclick="window.location='mailto:your.email@example.com'">Open Email App</button>
+            <div id="form-status" style="color:var(--muted);margin-left:auto;font-size:0.95rem"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer style="margin-top:42px">
+      © <span id="year"></span> Manel • Built with ❤️
+    </footer>
+  </div>
+
+<script>
+  // Replace placeholders programmatically if you want quick edit in one place:
+  const config = {
+    name: "Madhi Manel",
+    role: "Web Developer",
+    email: "manelmd312@gmail.com",
+    resume: "resume.pdf" // file path or external URL
+  };
+  document.getElementById('display-name').textContent = config.name;
+  document.getElementById('display-role').textContent = config.role;
+  document.getElementById('about-role').textContent = config.role;
+  document.getElementById('email-link').href = 'mailto:' + config.email;
+  document.getElementById('cv-link').href = config.resume;
+  document.querySelector('.logo').textContent = (config.name.split(' ').map(s=>s[0]||'').slice(0,2).join('')).toUpperCase();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Basic form success handling for Formspree
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (e) => {
+    // If you use Formspree with action set properly, the browser will handle the submission.
+    // This client-side handler provides inline UX if the action is left as placeholder.
+    if (form.action.includes('your-id-placeholder')) {
+      e.preventDefault();
+      status.textContent = 'Please configure your Formspree endpoint (check README).';
+      setTimeout(()=> status.textContent = '', 4000);
+      return;
+    }
+    status.textContent = 'Sending...';
+    try {
+      const resp = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {'Accept': 'application/json'}
+      });
+      if (resp.ok) {
+        status.textContent = 'Message sent — thank you!';
+        form.reset();
+        setTimeout(()=> status.textContent = '', 4000);
+      } else {
+        const data = await resp.json();
+        status.textContent = data?.error || 'Error sending message.';
+        setTimeout(()=> status.textContent = '', 5000);
+      }
+    } catch (err) {
+      status.textContent = 'Network error.';
+      setTimeout(()=> status.textContent = '', 4000);
+    }
+  });
+</script>
+</body>
+</html>
